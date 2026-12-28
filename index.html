@@ -132,7 +132,7 @@ const ST=[
  ask:'Write a two-sentence recommendation for the case. Include how sure you are and what would change your mind.',
  ai:'An insight explains what a result means for the decision at hand. A complete synthesis states the finding, the confidence behind it, the recommended action and the conditions under which that action should be reconsidered. Without the recommendation, a result remains a description.',
  samp:'I recommend a four-week trial because the expected profit is a little above the cost, but I am only fairly sure since the estimate comes from one survey. If we miss break-even two weeks in a row, I would stop.'}];
-const EX=[['connect','Connect the ideas'],['check','AI-free check']];
+const EX=[['connect','Connect the ideas'],['check','Test yourself']];
 const MJ={
  marketing:{n:'Marketing',d:'Should the campus coffee shop send students a weekly offer?',u:'Extra visits per week',m:'Profit per visit',k:'Weekly cost of the offer',
   frame:'The shop manager must choose by Friday: send a weekly student offer this semester, or keep the current pricing. Success means higher weekly profit.',
@@ -156,6 +156,12 @@ const Q=[
  ['A team says, “We’ll run a regression.” What is missing from the design?',['A larger dataset','A newer tool','The comparison and the result that would change the choice','A chart'],2,'A method alone doesn’t say what is compared or how the result will decide the matter.'],
  ['A store has two million loyalty-card records. What is the best first check?',['Whether the records represent the customers the decision affects','Whether the file opens in Excel','Whether there are more than two million customers','Whether the data can be charted'],0,'Size doesn’t make data representative.'],
  ['Which is a synthesized insight?',['Evening sales rose 12%.','Sales by hour are shown in Figure 2.','The weather caused the rise.','Extend hours through May; review if weekly gain falls below zero.'],3,'It recommends an action and says what would change it.']];
+const SQ=[
+ ['Which version best frames a decision for the coffee shop?',['How busy are we in the evening?','Should we open a second register before fall, or keep one?','What do students think of us?','Is revenue growing?'],1,'Look for the version that names two options and a time limit.'],
+ ['The shop will test a new menu. What should it settle before it sees results?',['Which chart to use','Who will present','How long the slides should be','The change in sales that would make it keep the menu'],3,'Which choice would stop someone from changing the rule after seeing the numbers?'],
+ ['The shop surveys people waiting in line about later hours. What is the main limit?',['The survey is on paper','People who don’t visit at all are missing','The line is short','The answers are opinions'],1,'Who does the decision affect that this survey can’t reach?'],
+ ['Sales rose during the trial. What should the recommendation include?',['Only the sales chart','A claim that the trial caused the rise','A proposed action, its uncertainty and a condition for revisiting it','A request for more data and nothing else'],2,'Think about what a manager needs in order to act.']];
+const CHK=[[2,4],[6,1],[9,2]];
 const PT={data:['Starts with data instead of a decision','frame','Add a side-by-side example: the same spreadsheet approached with a decision and without one.'],
  cause:['Reads a trend as a cause','insight','Add a short prompt after the profit simulator: “What else could explain this change?”'],
  tool:['Names a tool without a comparison','design','Move the decision rule ahead of the Excel tools, and ask for the comparison first.'],
@@ -174,10 +180,11 @@ const ENT=[
  ['insight','cause','The chart goes up when it is cold, which proves cold weather sells coffee.'],
  ['insight','cause','Customers who use the app spend more, so making everyone use the app raises sales.']];
 const SIM={u:120,m:3,k:300};
-const blank=()=>({g:'C',major:'marketing',step:'frame',e:{},links:[],quiz:{},rev:{},code:{},lab:{},sim:{...SIM}});
+const blank=()=>({g:'C',major:'marketing',step:'frame',e:{},links:[],quiz:{},rev:{},code:{},lab:{},sim:{...SIM},log:[],fs:{}});
 let S=blank(), tm, chat={}, note='';
 const KEY='cocreated-textbook-demo';
 
+const log=(k,q,a)=>{S.log.push({k,q,a});if(S.log.length>60)S.log.shift()};
 const entry=id=>S.e[id]??={t:'',v:[],fb:null};
 function keep(){clearTimeout(tm);tm=setTimeout(save,400)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('#save').textContent='Your work is saved in this browser only.'}catch{$('#save').textContent='Your work stays only while this page is open.'}}
@@ -194,8 +201,8 @@ const TQ={
  data:['Is more data always better?','Consider who the extra records describe. Would they change the comparison you need to make?'],
  insight:['How sure do I need to be?','Think about the cost of being wrong. Could a short trial lower it before you commit?'],
  connect:['Do the stages only run in one direction?','Imagine the data you need doesn’t exist. Which earlier stage would you go back to?']};
-function feedback(id){const e=entry(id),[s,q,h]=FB[id];e.fb={s,q,h,same:e.t.trim()===sampOf(id)};keep();draw()}
-function askTutor(id){chat[id]=1;draw()}
+function feedback(id){const e=entry(id),[s,q,h]=FB[id];e.fb={s,q,h,same:e.t.trim()===sampOf(id)};log('Feedback',e.t,'(Sample) '+[s,q,h].join(' '));keep();draw()}
+function askTutor(id){if(!chat[id])log('Question',TQ[id][0],'(Sample) '+TQ[id][1]);chat[id]=1;keep();draw()}
 const CASE='My roommate runs a small T-shirt business and has to decide by Monday whether to order 200 shirts or 100. The records cover two past events. I would recommend 100, because both events were bigger than this one, unless early orders pass 80.';
 const sampOf=id=>id==='case'?CASE:ST.find(s=>s.id===id).samp;
 
@@ -232,19 +239,27 @@ function stage(s){const m=MJ[S.major];return `<div class="book"><section class="
 function connect(){const c=S.g==='C',m=MJ[S.major],L=c?LK():AIMAP,o=ST.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');return `<div class="book"><section><h2>${c?'Your concept map':'AI-written concept map'}</h2>${map(L)}${L.length?linkList(L,c):'<p>Add your first link to show how two stages relate.</p>'}
  ${c?`<div style="display:grid;gap:8px;margin-top:16px"><div><label for="la">From</label><select id="la">${o}</select></div><div><label for="lr">Relationship</label><select id="lr">${REL.map((r,i)=>`<option value="${i}">${r}</option>`).join('')}</select></div><div><label for="lb">To</label><select id="lb">${o.replace('value="design"','value="design" selected')}</select></div></div><div class="row"><button class="go" data-act="link">Add link</button></div><p role="alert">${esc(note)}</p>`:''}</section>
  <section><h2>${c?'Your mini-case':'AI-written mini-case'}</h2>${c?write('case','Mini-case','Write a short case about a decision you know well. Name the decision maker, the options, the evidence and your recommendation.'):`<p class="ai">${m.frame} ${m.design} ${m.data} ${m.insight}</p>`}${tutor('connect')}</section></div>`}
-function check(){const q=S.quiz,n=Q.filter((x,i)=>q['a'+i]===x[2]).length;
- if(q.done)return `<div class="two"><section><h2>${n===q.p?'You judged your understanding accurately':n<q.p?'You felt surer than your score supports':'You know more than you expected'}</h2><p>You predicted ${q.p} of 4.</p><div class="bar g" style="width:${Math.max(q.p*25,1)}%"></div><p>You scored ${n} of 4.</p><div class="bar" style="width:${Math.max(n*25,1)}%"></div><p>The study would record this difference for every student in all three groups.</p><button data-act="retake">Try again</button></section>
- <section>${Q.map((x,i)=>`<div class="pat"><h3>${x[0]}</h3><p>${q['a'+i]===x[2]?'<span class="ok">Correct.</span>':`You chose “${x[1][q['a'+i]]}” The answer is “${x[1][x[2]]}”`} ${x[3]}</p></div>`).join('')}</section></div>`;
- return `<form id="quiz"><h2>Show what you know without AI</h2><p>The tutor is off on this page. Predict your score, then answer from memory.</p><fieldset><legend>How many of the 4 questions will you get right?</legend><div class="row" style="clear:both">${[0,1,2,3,4].map(i=>`<label><input type="radio" name="p" value="${i}" ${q.p===i?'checked':''} required>${i}</label>`).join('')}</div></fieldset>
- ${Q.map((x,i)=>`<fieldset><legend>${x[0]}</legend>${x[1].map((a,j)=>`<label><input type="radio" name="a${i}" value="${j}" ${q['a'+i]===j?'checked':''} required>${a}</label>`).join('')}</fieldset>`).join('')}<button class="go">See my result</button></form>`}
+const score=(L,p)=>L.filter((x,i)=>S.quiz[p+i]===x[2]).length;
+const qs=(L,p,hint)=>L.map((x,i)=>`<fieldset><legend>${x[0]}</legend>${x[1].map((a,j)=>`<label><input type="radio" name="${p}${i}" value="${j}" ${S.quiz[p+i]===j?'checked':''} required>${a}</label>`).join('')}${hint?(S.quiz['h'+i]?`<p class="ai"><b>Sample tutor hint:</b> ${x[3]}</p>`:`<button type="button" data-act="hint" data-i="${i}">Get a tutor hint</button>`):''}</fieldset>`).join('');
+const bar=(l,n,g)=>`<p style="margin:0">${l}: ${n} of 4</p><div class="bar ${g||''}" style="width:${Math.max(n*25,1)}%"></div>`;
+function check(){const q=S.quiz,n=score(Q,'a'),s=score(SQ,'s'),d=s-n;
+ if(q.done)return `<div class="two"><section><h2>${n===q.p?'You judged your understanding accurately':n<q.p?'You felt surer than your score supports':'You know more than you expected'}</h2>${q.sup?bar('With the tutor',s):''}${bar('Without AI',n)}${bar('Your prediction',q.p,'g')}${q.sup?`<p><b>${d>0?`You scored ${d} higher with the tutor than without it.`:d<0?`You scored ${-d} higher without the tutor.`:'You scored the same with and without the tutor.'}</b> ${d>0?'The study calls this the illusion-of-learning gap: supported work looks stronger than independent understanding.':'There is no illusion-of-learning gap here.'}</p>`:''}<p class="small">Four short questions can only illustrate the idea. The study would use full-length course assessments.</p><button data-act="retake">Try again</button></section>
+ <section>${Q.map((x,i)=>`<div class="pat"><h3>${x[0]}</h3><p>${q['a'+i]===x[2]?'<span class="ok">Correct.</span>':`You chose “${x[1][q['a'+i]].replace(/[.?]$/,'')}.” The answer is “${x[1][x[2]].replace(/[.?]$/,'')}.”`} ${x[3]}</p></div>`).join('')}</section></div>`;
+ if(!q.sup)return `<form id="sup"><h2>Part 1: Solve four problems with the tutor</h2><p>Use as many hints as you like. Part 2 covers the same four ideas without AI.</p>${qs(SQ,'s',1)}<button class="go">Continue without AI</button></form>`;
+ return `<form id="quiz"><h2>Part 2: Show what you know without AI</h2><p>The tutor is off. Predict your score, then answer from memory.</p><fieldset><legend>How many of the 4 questions will you get right?</legend><div class="row" style="clear:both">${[0,1,2,3,4].map(i=>`<label><input type="radio" name="p" value="${i}" ${q.p===i?'checked':''} required>${i}</label>`).join('')}</div></fieldset>
+ ${qs(Q,'a')}<button class="go">See my result</button></form>`}
 
 function module(){const done=id=>id==='check'?S.quiz.done:id==='connect'?S.links.length&&S.e.case?.v?.length:S.e[id]?.v?.length;
  const all=[...ST.map(s=>[s.id,s.n]),...EX],s=ST.find(x=>x.id===S.step);
  return `<div class="steps" role="group" aria-label="Module steps">${all.map(([id,n])=>`<button data-step="${id}" class="${done(id)?'done':''}" ${S.step===id?'aria-current="step"':''}>${n}</button>`).join('')}</div>${s?stage(s):S.step==='connect'?connect():check()}`}
+function record(){const f=S.log.filter(l=>l.k==='Feedback').length,v=Object.values(S.e).reduce((a,e)=>a+e.v.length,0);
+ return S.log.length||v?`<section style="margin-top:28px"><h2>How this textbook was made</h2><p>${v} saved version${v===1?'':'s'}, ${f} feedback request${f===1?'':'s'} and ${S.log.length-f} tutor exchange${S.log.length-f===1?'':'s'}. The study would analyze this record, with consent, alongside the finished work.</p>${S.log.map(l=>`<details><summary>${esc(l.k)}: ${esc(l.q.length>70?l.q.slice(0,70)+'…':l.q)}</summary><p><b>Student:</b> ${esc(l.q)}</p><p><b>Tutor:</b> ${esc(l.a)}</p></details>`).join('')}</section>`:''}
 function mine(){const L=[...ST.map(s=>[s.id,s.n]),['case','My mini-case']].filter(([id])=>S.e[id]?.v?.length);
- if(!L.length&&!S.links.length)return `<h2>Your textbook starts with your first page</h2><p>Explain a stage in your own words, then choose “Add to my textbook.” Your saved pages and earlier versions will collect here.</p><button class="go" data-act="start">Write the first page</button>`;
- return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">My textbook</h2><button data-act="copy">Copy as text</button></div><p role="status" class="small">${esc(note)}</p><div class="two"><section>${L.map(([id,n])=>{const v=S.e[id].v;return `<div class="entry read"><h3 style="margin-top:0">${n}</h3><p>${esc(v.at(-1))}</p>${v.length>1?`<details><summary>Earlier versions (${v.length-1})</summary>${v.slice(0,-1).map((t,i)=>`<p><b>Version ${i+1}.</b> ${esc(t)}</p>`).join('')}</details>`:''}</div>`}).join('')||'<p>No written pages yet.</p>'}</section><section>${S.links.length?map(LK())+linkList(LK()):'<p>Your concept map will appear here.</p>'}</section></div>`}
+ if(!L.length&&!S.links.length)return `<h2>Your textbook starts with your first page</h2><p>Explain a stage in your own words, then choose “Add to my textbook.” Your saved pages and earlier versions will collect here.</p><button class="go" data-act="start">Write the first page</button>${record()}`;
+ return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">My textbook</h2><button data-act="copy">Copy as text</button></div><p role="status" class="small">${esc(note)}</p><div class="two"><section>${L.map(([id,n])=>{const v=S.e[id].v;return `<div class="entry read"><h3 style="margin-top:0">${n}</h3><p>${esc(v.at(-1))}</p>${v.length>1?`<details><summary>Earlier versions (${v.length-1})</summary>${v.slice(0,-1).map((t,i)=>`<p><b>Version ${i+1}.</b> ${esc(t)}</p>`).join('')}</details>`:''}</div>`}).join('')||'<p>No written pages yet.</p>'}</section><section>${S.links.length?map(LK())+linkList(LK()):'<p>Your concept map will appear here.</p>'}</section></div>${record()}`}
 
+function scores(){const K=CHK.filter(c=>S.fs[c[0]]),ex=K.filter(c=>+S.fs[c[0]]===c[1]).length;
+ return `<section style="margin-top:28px"><h2>Check the AI’s scores</h2><p>AI scores written work from 1 to 4 for accuracy, reasoning and application, not writing style. Blinded raters score a random 25% without seeing the AI’s score first. Here that is 3 of the 12 sample entries, with sample AI scores.</p>${CHK.map(([i,a])=>`<div class="ent"><div><p style="font-family:'Source Serif 4',Georgia,serif">${ENT[i][2]}</p><span class="small">${nm(ENT[i][0])}${S.fs[i]?`. AI score: ${a}`:''}</span></div><select id="f-${i}" data-fs="${i}" aria-label="Your score for this entry"><option value="">Not scored</option>${['1: Not yet','2: Partial','3: Sound','4: Strong'].map((n,j)=>`<option value="${j+1}" ${+S.fs[i]===j+1?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}<p role="status"><b>${K.length?`You and the AI gave the same score on ${ex} of ${K.length}.`:'Score an entry to reveal the AI’s score.'}</b> If agreement falls below the level set before launch, people score everything.</p></section>`}
 const lab=i=>S.lab[i]||ENT[i][1];
 function faculty(){const cnt=k=>ENT.filter((_,i)=>lab(i)===k).length,ks=['data','cause','tool'].sort((a,b)=>cnt(b)-cnt(a)),top=cnt(ks[0]);
  const cod=ENT.map((_,i)=>i).filter(i=>S.code[i]),ag=cod.filter(i=>S.code[i]===lab(i)).length;
@@ -252,7 +267,7 @@ function faculty(){const cnt=k=>ENT.filter((_,i)=>lab(i)===k).length,ks=['data',
  return `<h2>${top} of ${ENT.length} sample entries share one pattern: “${PT[ks[0]][0].toLowerCase()}”</h2><p>AI groups student entries. Faculty check the grouping, then decide what changes in the next edition. The text stays fixed while the experiment runs. These ${ENT.length} entries and their AI grouping are samples.</p>
  <div class="two"><section><h3>Patterns and proposed refinements</h3>${ks.map(k=>`<div class="pat"><h3>${PT[k][0]}: ${cnt(k)}</h3><div class="bar" style="width:${cnt(k)/ENT.length*100}%"></div><p>${PT[k][2]}</p><p class="small">Section: ${nm(PT[k][1])}</p><div class="row">${S.rev[k]?`<span class="ok">${S.rev[k]==='yes'?'Approved for the next edition':'Declined'}</span><button data-act="rev" data-k="${k}" data-v="">Undo</button>`:`<button class="go" data-act="rev" data-k="${k}" data-v="yes">Approve</button><button data-act="rev" data-k="${k}" data-v="no">Decline</button>`}</div></div>`).join('')}</section>
  <section><h3>Check the AI’s grouping</h3><p>${cod.length?`You agree with the AI on ${ag} of ${cod.length} coded entries (${Math.round(ag/cod.length*100)}%).`:'Code a few entries yourself to see how often you agree with the AI.'}</p>
- ${ENT.map((e,i)=>`<div class="ent"><div><p class="read" style="font-family:'Source Serif 4',Georgia,serif">${e[2]}</p><span class="small">${nm(e[0])}${S.code[i]?`. AI: ${PT[lab(i)][0].toLowerCase()}`:''}</span></div><select id="c-${i}" data-code="${i}" aria-label="Your code for entry ${i+1}">${opt(S.code[i])}</select></div>`).join('')}</section></div>`}
+ ${ENT.map((e,i)=>`<div class="ent"><div><p class="read" style="font-family:'Source Serif 4',Georgia,serif">${e[2]}</p><span class="small">${nm(e[0])}${S.code[i]?`. AI: ${PT[lab(i)][0].toLowerCase()}`:''}</span></div><select id="c-${i}" data-code="${i}" aria-label="Your code for entry ${i+1}">${opt(S.code[i])}</select></div>`).join('')}</section></div>${scores()}`}
 const view=()=>({'#my-textbook':mine,'#faculty':faculty})[location.hash]||module;
 function draw(){const a=document.activeElement,id=a?.id,p=a?.selectionStart,tq=$('#tq')?.value;
  app.innerHTML=view()();
@@ -273,6 +288,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  case'add':{const e=entry(id);if(e.v.at(-1)!==e.t.trim()){e.v.push(e.t.trim());keep()}draw();break}
  case'link':{const k=[$('#la').value,$('#lr').value,$('#lb').value];note='';if(k[0]===k[2])note='Choose two different stages.';else if(S.links.some(l=>{const x=l.split('|');return x[0]===k[0]&&x[2]===k[2]}))note='Those two stages are already linked in that direction.';else{S.links.push(k.join('|'));keep()}draw();break}
  case'unlink':S.links.splice(+d.i,1);keep();draw();break;
+ case'hint':S.quiz['h'+d.i]=1;log('Tutor hint',SQ[d.i][0],SQ[d.i][3]);keep();draw();break;
  case'retake':S.quiz={};keep();draw();break;
  case'rev':if(d.v)S.rev[d.k]=d.v;else delete S.rev[d.k];keep();draw();break;
  case'start':S.step='frame';S.g='C';location.hash='#module';draw();break;
@@ -283,8 +299,9 @@ document.addEventListener('input',ev=>{const t=ev.target;
  if(t.dataset.s){S.sim[t.dataset.s]=+t.value;$('#o-'+t.dataset.s).textContent=(t.dataset.s==='u'?'':'$')+t.value;$('#simout').innerHTML=simOut();keep()}
  if(t.type==='radio'){S.quiz[t.name]=+t.value;keep()}});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='major'){S.major=t.value;keep();draw()}
+ if(t.dataset.fs){if(t.value)S.fs[t.dataset.fs]=t.value;else delete S.fs[t.dataset.fs];keep();draw()}
  if(t.dataset.code){if(t.value)S.code[t.dataset.code]=t.value;else delete S.code[t.dataset.code];keep();draw()}});
-document.addEventListener('submit',ev=>{ev.preventDefault();S.quiz.done=true;keep();draw();scrollTo(0,0)});
+document.addEventListener('submit',ev=>{ev.preventDefault();S.quiz[ev.target.id==='sup'?'sup':'done']=true;keep();draw();scrollTo(0,0)});
 addEventListener('hashchange',()=>{note='';draw()});
 $('#major').innerHTML=Object.entries(MJ).map(([k,m])=>`<option value="${k}">${m.n}</option>`).join('');
 
