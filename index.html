@@ -4,311 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Co-created textbook prototype</title>
-<meta name="description" content="An illustrative prototype of an AI-enabled textbook module co-created with students, using sample content.">
+<meta name="description" content="An illustrative prototype of a textbook page co-created with students, using sample content.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1014);--ink:light-dark(#241318,#f6ecee);--soft:light-dark(#6b545b,#c9b2b8);--line:light-dark(#dccfd2,#4a323a);--page:light-dark(#fff,#27171c);--yours:light-dark(#fff6da,#33270f);--maroon:#8c1d40;--link:light-dark(#8c1d40,#ffb3c7);--gold:#ffc627;--good:light-dark(#1c6b3c,#8fdcab)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1014);--ink:light-dark(#241318,#f6ecee);--soft:light-dark(#6b545b,#c9b2b8);--line:light-dark(#dccfd2,#4a323a);--yours:light-dark(#fff6da,#33270f);--maroon:#8c1d40;--link:light-dark(#8c1d40,#ffb3c7);--gold:#ffc627;--good:light-dark(#1c6b3c,#8fdcab)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif}
 header,main,footer{padding-inline:max(4vw,16px)}
-header{background:var(--maroon);color:#fff;padding-block:26px 0}
-.in{max-width:1240px;margin:auto}
-.top{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end}
-h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0;max-width:20ch;text-wrap:balance}
-h2{font-size:clamp(25px,3vw,34px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
-h3{font-size:18px;line-height:1.25;margin:24px 0 8px}
-p{margin:0 0 12px;max-width:68ch}
-.read p,.read li,.ai{font-family:"Source Serif 4",Georgia,serif;font-size:17px}
-.small{font-size:14px;color:var(--soft)}
-a{color:var(--link)}
-button,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:500}
+.in{max-width:760px;margin:auto}
+header{background:var(--maroon);color:#fff;padding-block:28px 24px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+header p{margin:0}
+h3{outline:0;scroll-margin-top:12px}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 12px;outline:0}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 12px}
+main{padding-block:20px 48px}
+.serif,textarea{font-family:"Source Serif 4",Georgia,serif;font-size:18px}
+.small{font-size:15px;color:var(--soft)}
+ol.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:0 0 28px}
+.steps button{width:100%;border:0;border-bottom:5px solid var(--line);border-radius:0;padding:8px 2px;text-align:left}
+.steps .done{border-color:var(--gold)}
+.steps [aria-current]{border-color:var(--link);font-weight:700}
+select{min-height:44px;width:100%;max-width:280px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
+button,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:6px;background:transparent;font-weight:500;cursor:pointer}
 button.go{background:var(--maroon);border-color:var(--maroon);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header .seg{display:flex;border:1.5px solid #ffffff80;border-radius:8px;overflow:hidden}
-header .seg button{border:0;border-radius:0;color:#fff}
-header .seg [aria-pressed=true]{background:var(--gold);color:#241318}
-header label,header .lab{font-size:14px;display:block;margin-bottom:4px}
-nav{display:flex;gap:4px;overflow-x:auto;margin-top:22px}
-nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:8px 8px 0 0;font-weight:500}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
-main{padding-block:24px 56px}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:20px}
-.steps button{text-align:left;line-height:1.2;border:0;border-bottom:5px solid var(--line);border-radius:0;padding:8px 4px;font-size:15px}
-.steps .done{border-color:var(--gold)}
-.steps [aria-current=step]{border-color:var(--link);font-weight:700}
-.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.book>section{padding:clamp(18px,3vw,38px);background:var(--page)}
-.book>section+section{background:var(--yours);border-left:1px solid var(--line)}
+textarea{width:100%;min-height:170px;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--yours);line-height:1.5;resize:vertical}
+label.t{display:block;font-weight:700;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:18px}
 summary{cursor:pointer;padding:11px 0;font-weight:700}
-textarea,select{width:100%;border:1.5px solid var(--line);border-radius:6px;background:var(--page);padding:10px 12px;font-size:16px}
-textarea{min-height:150px;resize:vertical;font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.5}
-textarea.short{min-height:64px}
-select{min-height:44px}
-header select{background:#fff;color:#241318;min-width:170px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.fb{border-top:2px solid var(--link);margin-top:14px;padding-top:12px}
-.fb p{margin-bottom:8px}
-input[type=range]{width:100%;height:32px;accent-color:var(--link)}
-.sim{border:1px solid var(--line);border-radius:8px;padding:16px;margin:18px 0}
-.sim b.big{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-svg{display:block;width:100%;height:auto}
-svg rect{fill:var(--page);stroke:var(--link);stroke-width:1.5}
-svg text{fill:var(--ink);font:500 14px Archivo,Arial,sans-serif;text-anchor:middle}
-svg path{fill:none;stroke:var(--link);stroke-width:2}
-svg circle{fill:var(--gold)}svg .n{fill:#241318;font-weight:700}
-ol.links{padding-left:22px}ol.links li{margin-bottom:6px}
-ol.links button{min-height:44px;padding:2px 10px;font-size:14px}
 fieldset{border:0;border-top:1px solid var(--line);padding:16px 0;margin:0}
-legend{font-weight:700;padding:0;float:left;width:100%;margin-bottom:6px}
-fieldset label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;clear:both}
-input[type=radio]{width:20px;height:20px;flex:none;margin:2px 0;accent-color:var(--link)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
-.bar{height:22px;background:var(--link);border-radius:0 4px 4px 0;margin:4px 0 10px}
-.bar.g{background:var(--gold)}
-.pat{border-top:1px solid var(--line);padding:16px 0}
-.pat h3{margin-top:0}
-.ent{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:8px 20px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
-.ent p{margin:0 0 4px}
-.entry{border-top:1px solid var(--line);padding:18px 0}
-.entry p,.say{white-space:pre-wrap;overflow-wrap:anywhere}
+legend{font-weight:700;float:left;width:100%;padding:0}
+fieldset label{display:flex;gap:10px;padding:9px 0;clear:both}
+input[type=radio]{width:20px;height:20px;flex:none;margin:3px 0;accent-color:var(--link)}
+.theme{display:inline-block;background:var(--gold);color:#241318;font-size:15px;font-weight:700;padding:3px 10px;border-radius:4px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:8px}
+.two h3{margin-top:0}
+.rec{border:1px solid var(--line);border-radius:8px;padding:16px 18px 4px;margin:20px 0}
+.rec h3{margin-top:0}.rec p{white-space:pre-wrap;overflow-wrap:anywhere}
+.sum{border-top:1px solid var(--line);padding:18px 0 10px}.sum h3{margin-top:0}
+dl{margin:0 0 12px}dl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:4px 0}dt{font-weight:700;color:var(--link)}dd{margin:0}
+.you{background:var(--yours);border-radius:6px;padding:10px 14px}
+.chap{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0}
+.chap>.ct{font-size:28px;margin:22px 22px 0}.chap>.small{margin:2px 22px 18px}
+.part{border-top:1px solid var(--line);padding:16px 22px 6px}.part h3{margin:0 0 6px}.mine{background:var(--yours)}
+.who{font-size:14px;color:var(--soft);margin:0 0 2px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tog [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241318}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}.cmp>div{padding:14px 18px 4px}
+.dif div{grid-template-columns:110px repeat(2,minmax(0,1fr));border-top:1px solid var(--line);padding:9px 0}
+@media(max-width:560px){.cmp{grid-template-columns:minmax(0,1fr)}.dif div{grid-template-columns:78px repeat(2,minmax(0,1fr));font-size:15px;gap:8px}}
+.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.arms div{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.arms b{display:block}
+.flow{margin:0 0 24px;padding-left:24px}
+@media(max-width:640px){.two,.arms{grid-template-columns:minmax(0,1fr)}}
 .ok{color:var(--good);font-weight:700}
-footer{border-top:1px solid var(--line);padding-block:20px 32px}
-@media(max-width:800px){.book,.two,.ent{grid-template-columns:minmax(0,1fr)}.book>section+section{border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.trio{grid-template-columns:minmax(0,1fr)}}
+.pat{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:10px 0}
+a{color:var(--link)}
+footer{border-top:1px solid var(--line);padding-block:18px 32px}
+@media(max-width:480px){ol.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="in">
- <div class="top">
-  <div><h1>From business problem to decision</h1><p style="margin:10px 0 0">WPC300 Module 1. An illustrative prototype of the co-created textbook, with sample content.</p></div>
-  <div class="row" style="align-items:end;gap:16px;margin:0">
-   <div><span class="lab" id="gl">Study group</span><div class="seg" role="group" aria-labelledby="gl"><button data-g="B">B: AI-written</button><button data-g="C">C: Co-created</button></div></div>
-   <div><label for="major">Examples for</label><select id="major"></select></div>
-  </div>
- </div>
- <nav aria-label="Views"><a href="#module">Module</a><a href="#my-textbook">My textbook</a><a href="#faculty">Faculty insights</a></nav>
-</div></header>
-<main><div class="in" id="app"></div></main>
-<footer><div class="in"><p class="small">Illustrative prototype, not for course use. The case and student entries are invented, and the AI feedback was written in advance. Nothing you type leaves your browser. <span id="save" role="status"></span></p><button id="reset">Clear my work</button></div></footer>
+<header><div class="in"><h1>A textbook chapter students help create</h1><p>WPC300 sample: decision framing.</p></div></header>
+<main><div class="in">
+<ol class="steps" id="steps"></ol>
+
+<section>
+<h2 tabindex="-1">Read a short explanation</h2>
+<p class="serif">Analytics starts with a choice someone has to make. A well-framed decision names who decides, what the options are, when the choice is due, and what a good outcome looks like.</p>
+<h3>Example: a campus coffee shop</h3>
+<label class="t" for="mj">Choose your major</label>
+<select id="mj"><option value="0">Marketing</option><option value="1">Supply chain</option><option value="2" selected>Finance</option></select>
+<div aria-live="polite"><p id="mq" style="margin-top:14px"><b></b></p><p class="serif" id="mx"></p></div>
+<p class="small">The example changes with the major. The concept and the test questions stay the same for everyone.</p>
+<div class="row"><button class="go" data-to="1">Next: write</button></div>
+<div class="rec"><h3>Three Track 3 themes to look for</h3>
+<p><b>The learning process:</b> revision histories and tutor transcripts (Revise)</p>
+<p><b>Domain knowledge amid AI availability:</b> paired AI-supported and AI-free problems on business analytics (Test)</p>
+<p><b>AI-driven pedagogy:</b> co-creation tested against AI-generated content (Write)</p>
+<p>The Chapter step shows what students end up with. The Study step shows how each theme will be tested.</p></div>
+</section>
+
+<section hidden>
+<h2 tabindex="-1">Explain it in your own words</h2>
+<p class="theme">Theme: AI-driven pedagogy</p>
+<p>The study tests whether students learn more by creating the page or by studying one AI wrote.</p>
+<div class="two"><div><h3>Group B: AI writes, students study</h3>
+<p class="serif">A question asks for information, while a decision commits someone to one option over another. Framing a decision means identifying the decision maker, the options, the deadline and the measure of success.</p></div>
+<div><h3>Group C: students write, AI responds</h3>
+<label class="t" for="w">How does a decision differ from a question? Use an example from your own life.</label>
+<textarea id="w"></textarea>
+<p class="small">A sample student answer is filled in. You can edit it.</p>
+</div></div>
+<div class="row"><button class="go" data-to="2" id="save">Next: get AI feedback</button></div>
+</section>
+
+<section hidden>
+<h2 tabindex="-1">Use AI feedback to revise</h2>
+<p class="theme">Theme: the learning process</p>
+<p class="small">Sample AI feedback, written for the sample answer.</p>
+<p><b>What works:</b> You tied the difference to a real choice with a deadline and a clear priority.</p>
+<p><b>Think about:</b> Who else had a say in the apartment choice, and would they define success the same way?</p>
+<label class="t" for="r">Your revision</label>
+<textarea id="r"></textarea>
+<div class="row"><button id="samp">Add a sample revision</button><button id="ask">Ask the tutor a sample question</button></div>
+<div class="rec"><h3>What the study records</h3>
+<details><summary>Version 1</summary><p class="serif" id="v1"></p></details>
+<details><summary>AI feedback request</summary><p>The student asked for feedback on version 1 and received the comments above.</p></details>
+<details id="tx" hidden open><summary>Tutor transcript</summary><p><b>Student:</b> Is “How can we grow sales?” a decision?</p><p><b>Tutor:</b> Try listing the options it offers. If you can’t name at least two, what would you need to add?</p></details>
+<details id="d2" hidden><summary>Version 2</summary><p class="serif" id="v2"></p></details>
+</div>
+<div class="row"><button class="go" data-to="3">Next: test yourself</button></div>
+<p class="small">The AI asks questions. The student does the rewriting. With consent, the study would analyze this record to see how thinking changed.</p>
+</section>
+
+<section hidden>
+<h2 tabindex="-1">Try it with help, then without</h2>
+<p class="theme">Theme: domain knowledge amid AI availability</p>
+<p>These questions check business analytics knowledge. Students in every major get the same ones.</p>
+<form id="q">
+<fieldset><legend>With the AI tutor: which version best frames a decision for the coffee shop?</legend><div id="q0"></div>
+<button type="button" id="hint">Ask for a hint</button><p id="h" role="status" style="margin-top:10px"></p></fieldset>
+<fieldset><legend>Without AI: which statement is framed as a decision?</legend><div id="q1"></div></fieldset>
+<button class="go">Check my answers</button>
+</form>
+<div id="res" role="status"></div>
+<div class="row"><button class="go" data-to="4" id="n4" hidden>Next: see your chapter</button></div>
+</section>
+
+<section hidden>
+<h2 tabindex="-1">Your co-created chapter</h2>
+<div class="row tog"><button data-c="0" aria-pressed="true">Your chapter</button><button data-c="1" aria-pressed="false">Compare with AI-generated</button></div>
+<div id="cv0">
+<p>This is what each Group C student ends up with: course content, their own work and the AI questions that shaped it.</p>
+<article class="chap">
+<h3 class="ct">Decision framing</h3>
+<p class="small">A chapter for a <span id="cm"></span> student</p>
+<div class="part "><p class="who">Course content</p><h3>The key idea</h3><p class="serif">Analytics starts with a choice someone has to make. A well-framed decision names who decides, what the options are, when the choice is due, and what a good outcome looks like.</p></div>
+<div class="part "><p class="who">Course content, matched to your major</p><h3>An example</h3><p><b id="c1"></b></p><p class="serif" id="c2"></p></div>
+<div class="part mine"><p class="who">Written by you</p><h3>In my own words</h3><p class="serif pre" id="c3"></p></div>
+<div class="part "><p class="who">Asked by AI</p><h3>A question that shaped this page</h3><p class="serif">Who else had a say in the choice, and would they define success the same way?</p></div>
+<div class="part mine"><p class="who">Sample student work</p><h3>How the ideas connect</h3><p class="serif">Decision framing <b>sets the question for</b> analytical design. I can’t compare choices until I know what they are.</p></div>
+<div class="part mine"><p class="who">Sample student work</p><h3>My mini-case</h3><p class="serif">My roommate runs a small T-shirt business and has to decide by Monday whether to order 200 shirts or 100. The records cover two past events. I would recommend 100, because both events were bigger than this one, unless early orders pass 80.</p></div>
+</article>
+<p class="small">Yellow sections are student work. Faculty review the course content. In the study, students can choose to share their chapters after the delayed test.</p>
+</div>
+<div id="cv1" hidden>
+<p>Both chapters share the key idea, the example for the student’s major and the AI tutor. These parts differ:</p>
+<h3>Explanation</h3>
+<div class="cmp"><div><p class="who">Group B: AI-generated</p><p class="serif">A question asks for information, while a decision commits someone to one option over another. Framing a decision means identifying the decision maker, the options, the deadline and the measure of success.</p></div><div class="mine"><p class="who">Group C: co-created</p><p class="serif pre" id="c4"></p></div></div>
+<h3>How the ideas connect</h3>
+<div class="cmp"><div><p class="who">Group B: AI-generated</p><p class="serif">Decision framing <b>sets the question for</b> analytical design.</p></div><div class="mine"><p class="who">Group C: co-created</p><p class="serif">Decision framing <b>sets the question for</b> analytical design. I can’t compare choices until I know what they are.</p></div></div>
+<h3>Mini-case</h3>
+<div class="cmp"><div><p class="who">Group B: AI-generated</p><p class="serif">A campus bookstore must decide by August 1 whether to order 500 sweatshirts or 300. Sales records cover three fall semesters. It should order 300, because demand fell each year, and reorder if early sales pass 200.</p></div><div class="mine"><p class="who">Group C: co-created</p><p class="serif">My roommate runs a small T-shirt business and has to decide by Monday whether to order 200 shirts or 100. The records cover two past events. I would recommend 100, because both events were bigger than this one, unless early orders pass 80.</p></div></div>
+<h3>What is different</h3>
+<dl class="dif"><div><dt></dt><dd><b>Group B: AI-generated</b></dd><dd><b>Group C: co-created</b></dd></div>
+<div><dt>Who writes</dt><dd>AI; faculty review it first</dd><dd>The student, then AI asks questions</dd></div>
+<div><dt>Student’s job</dt><dd>Study it and use the tutor</dd><dd>Explain, check and revise</dd></div>
+<div><dt>Examples</dt><dd>The same for students in a major</dd><dd>From the student’s own life</dd></div>
+<div><dt>Main risk</dt><dd>Reading without thinking it through</dd><dd>Mistakes that need feedback to fix</dd></div></dl>
+<p>The AI-generated chapter may read more smoothly. The study tests which one helps students <b>learn more</b>, not which one is better written.</p>
+</div>
+<div class="row"><button data-to="2">Revise my page</button><button class="go" data-to="5">Next: how we will test it</button></div>
+</section>
+
+<section hidden>
+<h2 tabindex="-1">How we will test it</h2>
+<p>Go to a theme:</p>
+<div class="row"><button data-j="t1">1. The learning process</button><button data-j="t2">2. Domain knowledge amid AI availability</button><button data-j="t3">3. AI-driven pedagogy</button></div>
+<p>About 450 consenting students are randomly assigned within class sections. Everyone gets the same videos, study time and final test.</p>
+<div class="arms"><div><b>Group A</b>Current digital textbook</div><div><b>Group B</b>AI textbook, AI-written materials</div><div><b>Group C</b>Same AI textbook, student-written materials</div></div>
+<ol class="flow"><li>Baseline test</li><li>Four weeks of study</li><li>AI-free concept test</li><li>Delayed test two weeks later</li></ol>
+<div class="sum"><h3 id="t1" tabindex="-1">1. The learning process</h3><p>Revision histories and tutor transcripts</p><p><b>How do students think and revise?</b></p><dl><div><dt>Collect</dt><dd>Group C’s saved versions; tutor transcripts from Groups B and C</dd></div><div><dt>Score</dt><dd>A faculty rubric rates each version for accuracy, reasoning and application</dd></div><div><dt>Compare</dt><dd>First and last versions in Group C; how Groups B and C use the tutor</dd></div></dl><p class="you" id="y1"></p></div>
+<div class="sum"><h3 id="t2" tabindex="-1">2. Domain knowledge amid AI availability</h3><p>Paired AI-supported and AI-free problems. The domain is business analytics, the subject WPC300 teaches to every major.</p><p><b>What can students still do without AI?</b></p><dl><div><dt>Collect</dt><dd>Two problems on the same concept: one with the tutor, one without</dd></div><div><dt>Score</dt><dd>Gap = score with the tutor minus score without AI</dd></div><div><dt>Compare</dt><dd>The size of the gap in Groups B and C</dd></div></dl><p class="you" id="y2"></p></div>
+<div class="sum"><h3 id="t3" tabindex="-1">3. AI-driven pedagogy</h3><p>Co-creation tested against AI-generated content</p><p><b>Do students learn more by creating materials than by studying AI-written ones?</b></p><dl><div><dt>Collect</dt><dd>The same AI-free concept test from every group</dd></div><div><dt>Score</dt><dd>Answer key, so scoring is objective</dd></div><div><dt>Compare</dt><dd>Group C’s average minus Group B’s, adjusted for baseline score and section. This is the main test.</dd></div></dl><p class="you" id="y3"></p></div>
+<p class="small">AI scores written work first. Trained people who don’t know the groups or the AI’s scores check a random 25%.</p>
+<div class="row"><button class="go" data-to="6">Next: what faculty do</button></div>
+</section>
+
+<section hidden>
+<h2 tabindex="-1">Faculty decide what changes</h2>
+<p>AI groups student answers to show where the class is struggling. This sample groups 12 invented answers from across the module.</p>
+<div class="pat"><span>Starts with data instead of a decision</span><b>5</b></div>
+<div class="pat"><span>Reads a trend as a cause</span><b>3</b></div>
+<div class="pat"><span>Names a tool without a comparison</span><b>2</b></div>
+<div class="pat"><span>On track</span><b>2</b></div>
+<h3>Suggested change to the textbook</h3>
+<p class="serif">Add a side-by-side example: the same spreadsheet approached with a decision and without one.</p>
+<div class="row"><button class="go" data-v="Approved. The example would go into the next version of the textbook.">Approve</button><button data-v="Not approved. The textbook stays as it is.">Don’t approve</button></div>
+<p id="v" role="status" class="ok"></p>
+<p class="small">Nothing changes without faculty approval. In the study, approved changes would wait until the experiment ends.</p>
+<div class="row"><button id="again">Start over</button></div>
+</section>
+</div></main>
+<footer><div class="in small">Illustrative prototype, not for course use. Student answers are invented, and all AI responses were written in advance. Nothing you type is saved or sent. <a href="full.html">See the full module</a></div></footer>
 <script>
-{
-const $=s=>document.querySelector(s), app=$('#app');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
-const MIN=25;
-const ST=[
-{id:'frame',n:'Decision framing',v:['1.3 Decision Framing (16:52)'],
- core:'Analytics starts with a choice someone has to make. A well-framed decision names who decides, what the options are, when the choice is due, and what a good outcome looks like.',
- why:'If you can’t name the options, no analysis can help you choose between them. “How are sales doing?” expresses curiosity. “Should we stay open until 9 p.m. this spring?” expresses a decision.',
- slip:'Opening the spreadsheet you already have, then looking for a question it can answer.',
- ask:'In your own words, how does a decision differ from a question? Use the case or an example from your own life.',
- ai:'A question asks for information, while a decision commits someone to one option over another. Framing a decision means identifying the decision maker, the options, the deadline and the measure of success. Once those are clear, you can tell which information would help and which would only be interesting.',
- samp:'A question is something I am curious about, but a decision means I have to pick. When I chose between two apartments, asking about average rent did not help much. Knowing I had to sign by Friday and cared most about commute time told me what to look up.'},
-{id:'design',n:'Analytical design',v:['1.4 Analytical Design (11:58)'],
- core:'The analytical design turns the decision into something you can measure. It states what you will compare, which measure matters, and what result would change your mind.',
- why:'Setting the decision rule before you see results protects you from choosing the rule that favors the answer you wanted.',
- slip:'Naming a tool, such as a PivotTable or a regression, without saying which comparison it serves.',
- ask:'What would you compare to make the decision in this case, and what result would change your mind?',
- ai:'An analytical design links the decision to evidence. It specifies the comparison to make, the measure to use and the threshold that separates one choice from another. The method comes last, because the comparison determines which tool fits.',
- samp:'I would compare the extra profit each week with the extra cost each week. If profit is higher for most weeks of a trial, we do it. If it only wins in one busy week, I would change my mind.'},
-{id:'data',n:'Data strategy',v:['1.5 Data Strategy (10:52)'],
- core:'A data strategy lists the evidence the design needs, where it will come from, and how far you can trust it. You collect what the comparison requires, not everything available.',
- why:'Existing data was often collected for another purpose. Check who is missing, what period it covers, and how each field was recorded.',
- slip:'Assuming that a large dataset must be a representative one.',
- ask:'Which data would you need for this case, and what is one reason not to trust it fully?',
- ai:'A data strategy works backward from the comparison. It names each required measure, its source and its limits, including missing groups, unusual time periods and inconsistent recording. A small dataset that fits the decision can be more useful than a large one that does not.',
- samp:'I need sales by hour and the cost of the change. I would not fully trust last December because of finals and winter break, so those weeks do not look like a normal semester.'},
-{id:'insight',n:'Insight synthesis',v:['1.6 Insight Synthesis (8:44)'],
- core:'Insight synthesis connects the result back to the decision. It says what you found, how sure you are, what you recommend, and what would change the recommendation.',
- why:'A decision maker can act on “Stay open late through May, then review” but not on “Evening sales rose 12%.” The recommendation carries the reasoning and the uncertainty with it.',
- slip:'Reporting the chart and stopping there, or reading a trend as proof of a cause.',
- ask:'Write a two-sentence recommendation for the case. Include how sure you are and what would change your mind.',
- ai:'An insight explains what a result means for the decision at hand. A complete synthesis states the finding, the confidence behind it, the recommended action and the conditions under which that action should be reconsidered. Without the recommendation, a result remains a description.',
- samp:'I recommend a four-week trial because the expected profit is a little above the cost, but I am only fairly sure since the estimate comes from one survey. If we miss break-even two weeks in a row, I would stop.'}];
-const EX=[['connect','Connect the ideas'],['check','Test yourself']];
-const MJ={
- marketing:{n:'Marketing',d:'Should the campus coffee shop send students a weekly offer?',u:'Extra visits per week',m:'Profit per visit',k:'Weekly cost of the offer',
-  frame:'The shop manager must choose by Friday: send a weekly student offer this semester, or keep the current pricing. Success means higher weekly profit.',
-  design:'Compare weekly profit from students who receive the offer with profit from similar students who don’t. Continue only if the extra profit exceeds the cost of the offer.',
-  data:'Use loyalty-app purchases for both groups over four weeks. The app misses students who pay cash.',
-  insight:'If extra profit beats the cost, recommend the offer for the semester and check again at midterm.'},
- supply:{n:'Supply chain',d:'Should the campus coffee shop add a second pastry delivery each day?',u:'Extra pastries sold per week',m:'Profit per pastry',k:'Weekly delivery cost',
-  frame:'The shop manager must choose before the supplier contract renews: one delivery a day, or two. Success means more profit without more waste.',
-  design:'Compare sales lost after pastries run out with the cost of a second delivery. Add it only if recovered profit exceeds that cost.',
-  data:'Use hourly sales and the time each item sold out. Sales records don’t show customers who left with nothing.',
-  insight:'If recovered profit beats the delivery cost, recommend a one-month trial and track unsold pastries.'},
- finance:{n:'Finance',d:'Should the campus coffee shop stay open two hours later?',u:'Extra customers per week',m:'Profit per customer',k:'Weekly staffing cost',
-  frame:'The shop owner must choose before the spring schedule is posted: close at 7 p.m. or at 9 p.m. Success means the added hours pay for themselves.',
-  design:'Compare profit from the added hours with the cost of staffing them. Extend only if the weekly gain stays above zero.',
-  data:'Use sales from a four-week trial and the payroll rate. A trial during finals would overstate normal demand.',
-  insight:'If the hours break even or better, recommend staying open through May, then review.'}};
-const REL=['sets the question for','determines what to collect in','supplies evidence for','sends you back to','tests','limits'];
-const AIMAP=[['frame',0,'design'],['design',1,'data'],['data',2,'insight'],['insight',3,'frame']];
-const Q=[
- ['Which statement is framed as a decision?',['What were our sales last month?','Should we renew the supplier contract before June 1 or switch?','Why do customers like our app?','How many stores do we have?'],1,'It names two options and a deadline.'],
- ['A team says, “We’ll run a regression.” What is missing from the design?',['A larger dataset','A newer tool','The comparison and the result that would change the choice','A chart'],2,'A method alone doesn’t say what is compared or how the result will decide the matter.'],
- ['A store has two million loyalty-card records. What is the best first check?',['Whether the records represent the customers the decision affects','Whether the file opens in Excel','Whether there are more than two million customers','Whether the data can be charted'],0,'Size doesn’t make data representative.'],
- ['Which is a synthesized insight?',['Evening sales rose 12%.','Sales by hour are shown in Figure 2.','The weather caused the rise.','Extend hours through May; review if weekly gain falls below zero.'],3,'It recommends an action and says what would change it.']];
-const SQ=[
- ['Which version best frames a decision for the coffee shop?',['How busy are we in the evening?','Should we open a second register before fall, or keep one?','What do students think of us?','Is revenue growing?'],1,'Look for the version that names two options and a time limit.'],
- ['The shop will test a new menu. What should it settle before it sees results?',['Which chart to use','Who will present','How long the slides should be','The change in sales that would make it keep the menu'],3,'Which choice would stop someone from changing the rule after seeing the numbers?'],
- ['The shop surveys people waiting in line about later hours. What is the main limit?',['The survey is on paper','People who don’t visit at all are missing','The line is short','The answers are opinions'],1,'Who does the decision affect that this survey can’t reach?'],
- ['Sales rose during the trial. What should the recommendation include?',['Only the sales chart','A claim that the trial caused the rise','A proposed action, its uncertainty and a condition for revisiting it','A request for more data and nothing else'],2,'Think about what a manager needs in order to act.']];
-const CHK=[[2,4],[6,1],[9,2]];
-const PT={data:['Starts with data instead of a decision','frame','Add a side-by-side example: the same spreadsheet approached with a decision and without one.'],
- cause:['Reads a trend as a cause','insight','Add a short prompt after the profit simulator: “What else could explain this change?”'],
- tool:['Names a tool without a comparison','design','Move the decision rule ahead of the Excel tools, and ask for the comparison first.'],
- ok:['On track','','']};
-const ENT=[
- ['frame','data','First you look at the data you have and see what questions come up.'],
- ['frame','data','Framing is when you open the dataset and decide what is interesting in it.'],
- ['frame','ok','You have to know who is choosing and what the choices are before you calculate anything.'],
- ['frame','data','A decision is what the data tells you to do after you analyze it.'],
- ['design','tool','I would use a PivotTable and then a regression to design the analysis.'],
- ['design','data','The design depends on which columns are in the file, so I would start there.'],
- ['design','tool','Analytical design means picking the right Excel function.'],
- ['data','data','Get as much data as possible, then the decision becomes clear.'],
- ['data','ok','I only need evening sales and wages, and finals week should be left out.'],
- ['insight','cause','Sales went up after the offer, so the offer caused it.'],
- ['insight','cause','The chart goes up when it is cold, which proves cold weather sells coffee.'],
- ['insight','cause','Customers who use the app spend more, so making everyone use the app raises sales.']];
-const SIM={u:120,m:3,k:300};
-const blank=()=>({g:'C',major:'marketing',step:'frame',e:{},links:[],quiz:{},rev:{},code:{},lab:{},sim:{...SIM},log:[],fs:{}});
-let S=blank(), tm, chat={}, note='';
-const KEY='cocreated-textbook-demo';
-
-const log=(k,q,a)=>{S.log.push({k,q,a});if(S.log.length>60)S.log.shift()};
-const entry=id=>S.e[id]??={t:'',v:[],fb:null};
-function keep(){clearTimeout(tm);tm=setTimeout(save,400)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('#save').textContent='Your work is saved in this browser only.'}catch{$('#save').textContent='Your work stays only while this page is open.'}}
-
-const FB={
- frame:['You tied the difference to a real choice with a deadline and a clear priority.','Who else had a say in the apartment choice, and would they define success the same way?','Look again at the four things a well-framed decision names.'],
- design:['You compared profit with cost and said what would change your mind.','How many losing weeks would it take before you stopped?','Reread why the decision rule should be set before you see results.'],
- data:['You named a specific period that would distort the picture.','Who might be missing from the sales records altogether?','Check the case for customers the data can’t see.'],
- insight:['You gave a recommendation, a confidence level and a stopping rule.','What besides the change itself could move profit during the trial?','Look at the common slip about trends and causes.'],
- case:['You named the decision maker, the options and the deadline.','How do you know the past events are a fair comparison for this one?','Return to the data strategy section and look for limits in the evidence.']};
-const TQ={
- frame:['Is “How can we grow sales?” a decision?','Try listing the options it offers. If you can’t name at least two, what would you need to add?'],
- design:['Should I choose the Excel tool first?','Think about what the tool would compare. Which two numbers would settle this choice?'],
- data:['Is more data always better?','Consider who the extra records describe. Would they change the comparison you need to make?'],
- insight:['How sure do I need to be?','Think about the cost of being wrong. Could a short trial lower it before you commit?'],
- connect:['Do the stages only run in one direction?','Imagine the data you need doesn’t exist. Which earlier stage would you go back to?']};
-function feedback(id){const e=entry(id),[s,q,h]=FB[id];e.fb={s,q,h,same:e.t.trim()===sampOf(id)};log('Feedback',e.t,'(Sample) '+[s,q,h].join(' '));keep();draw()}
-function askTutor(id){if(!chat[id])log('Question',TQ[id][0],'(Sample) '+TQ[id][1]);chat[id]=1;keep();draw()}
-const CASE='My roommate runs a small T-shirt business and has to decide by Monday whether to order 200 shirts or 100. The records cover two past events. I would recommend 100, because both events were bigger than this one, unless early orders pass 80.';
-const sampOf=id=>id==='case'?CASE:ST.find(s=>s.id===id).samp;
-
-function tutor(id){const[q,a]=TQ[id];return `<h3>Ask the tutor</h3><p class="small">The tutor gives hints and questions, not answers. This demo has one sample exchange per page.</p><button data-act="ask">${q}</button>${chat[id]?`<div class="fb" role="status"><p class="small">Sample AI reply</p><p class="ai">${a}</p></div>`:''}`}
-function write(id,label,ask){const e=entry(id),w=words(e.t),f=e.fb;return `
- <label for="tx"><b>${esc(ask)}</b></label>
- <textarea id="tx" data-id="${id}" style="margin-top:10px" placeholder="Write your own explanation first.">${esc(e.t)}</textarea>
- <p class="small" id="wc">${wc(w)}</p>
- <div class="row"><button class="go" data-act="fb" ${w<MIN?'disabled':''}>Show sample AI feedback</button><button data-act="add" ${w<MIN?'disabled':''}>${e.v.length?'Save revision':'Add to my textbook'}</button>${e.t?'':`<button data-act="samp">Try a sample entry</button>`}</div>
- 
- ${e.err?`<p role="alert">${esc(e.err)}</p>`:''}
- ${f?`<div class="fb" role="status"><p class="small">Sample AI feedback${f.same?'':'. It was written for the sample entry, not for your text'}</p><p><b>What works:</b> ${esc(f.s)}</p><p><b>Think about:</b> ${esc(f.q)}</p><p><b>Hint:</b> ${esc(f.h)}</p><p class="small">Check this feedback against the text, then revise in your own words.</p></div>`:''}
- ${e.v.length?`<p class="ok">In your textbook, version ${e.v.length}</p>`:''}`}
-const wc=w=>w<MIN?`${w} of ${MIN} words before feedback unlocks`:`${w} words. Feedback is unlocked.`;
-
-function map(L){const P={frame:[95,45],design:[345,45],data:[345,215],insight:[95,215]};
- let p='',b='';L.forEach(([a,,z],i)=>{const[x,y]=P[a],[u,v]=P[z],dx=u-x,dy=v-y,l=Math.hypot(dx,dy),o=26,mx=(x+u)/2-dy/l*o,my=(y+v)/2+dx/l*o;
-  p+=`<path d="M${x} ${y}Q${mx} ${my} ${u} ${v}"/>`;const cx=(x+u)/4+mx/2,cy=(y+v)/4+my/2,t=Math.atan2(dy,dx)*180/Math.PI;
-  b+=`<path d="M14 -6L22 0L14 6" transform="translate(${cx} ${cy}) rotate(${t})"/><circle cx="${cx}" cy="${cy}" r="12"/><text class="n" x="${cx}" y="${cy+5}">${i+1}</text>`});
- return `<svg viewBox="0 0 440 260" role="img" aria-label="Concept map with ${L.length} links, listed below">${p}${ST.map(s=>{const[x,y]=P[s.id];return `<rect x="${x-78}" y="${y-22}" width="156" height="44" rx="6"/><text x="${x}" y="${y+5}">${s.n}</text>`}).join('')}${b}</svg>`}
-const nm=id=>ST.find(s=>s.id===id)?.n||'';
-const linkList=(L,del)=>`<ol class="links">${L.map((l,i)=>`<li>${nm(l[0])} <b>${REL[l[1]]||''}</b> ${nm(l[2]).toLowerCase()} ${del?`<button data-act="unlink" data-i="${i}" aria-label="Remove link ${i+1}">Remove</button>`:''}</li>`).join('')}</ol>`;
-const LK=()=>S.links.map(l=>l.split('|')).map(([a,r,b])=>[a,+r,b]);
-
-function simBox(){const m=MJ[S.major],s=S.sim;return `<div class="sim"><h3 style="margin-top:0">Try it: ${esc(m.d)}</h3><div class="trio">
- ${[['u',m.u,0,300,5,''],['m',m.m,1,8,.5,'$'],['k',m.k,50,900,10,'$']].map(([k,l,a,b,st,p])=>`<div><label for="s-${k}">${l}: <b id="o-${k}">${p}${s[k]}</b></label><input type="range" id="s-${k}" data-s="${k}" min="${a}" max="${b}" step="${st}" value="${s[k]}"></div>`).join('')}</div><div id="simout">${simOut()}</div></div>`}
-function simOut(){const s=S.sim,g=s.u*s.m-s.k,be=Math.ceil(s.k/s.m);return `<b class="big">${g<0?'−':''}$${Math.abs(g).toLocaleString('en-US')} a week</b><p style="margin:4px 0 0">${g>0?'The change pays for itself.':g<0?'The change loses money.':'The change exactly breaks even.'} Break-even is ${be} a week. How sure are you that you’d reach it?</p>`}
-
-function stage(s){const m=MJ[S.major];return `<div class="book"><section class="read"><h2>${s.n}</h2><p>${s.core}</p>
- <h3>In the case: ${esc(m.d)}</h3><p>${m[s.id]}</p>${s.id==='insight'?simBox():''}
- <details><summary>Why this matters</summary><p>${s.why}</p></details><details><summary>A common slip</summary><p>${s.slip}</p></details>
- <p class="small" style="font-family:inherit;font-size:14px">Course video: ${s.v[0]}</p></section>
- <section><h2>${S.g==='C'?'Your page':'AI-written page'}</h2>${S.g==='C'?write(s.id,s.n,s.ask):`<p class="ai">${s.ai}</p><p class="small">Written by AI for students to study. Faculty review it before use.</p>`}${tutor(s.id)}</section></div>`}
-function connect(){const c=S.g==='C',m=MJ[S.major],L=c?LK():AIMAP,o=ST.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');return `<div class="book"><section><h2>${c?'Your concept map':'AI-written concept map'}</h2>${map(L)}${L.length?linkList(L,c):'<p>Add your first link to show how two stages relate.</p>'}
- ${c?`<div style="display:grid;gap:8px;margin-top:16px"><div><label for="la">From</label><select id="la">${o}</select></div><div><label for="lr">Relationship</label><select id="lr">${REL.map((r,i)=>`<option value="${i}">${r}</option>`).join('')}</select></div><div><label for="lb">To</label><select id="lb">${o.replace('value="design"','value="design" selected')}</select></div></div><div class="row"><button class="go" data-act="link">Add link</button></div><p role="alert">${esc(note)}</p>`:''}</section>
- <section><h2>${c?'Your mini-case':'AI-written mini-case'}</h2>${c?write('case','Mini-case','Write a short case about a decision you know well. Name the decision maker, the options, the evidence and your recommendation.'):`<p class="ai">${m.frame} ${m.design} ${m.data} ${m.insight}</p>`}${tutor('connect')}</section></div>`}
-const score=(L,p)=>L.filter((x,i)=>S.quiz[p+i]===x[2]).length;
-const qs=(L,p,hint)=>L.map((x,i)=>`<fieldset><legend>${x[0]}</legend>${x[1].map((a,j)=>`<label><input type="radio" name="${p}${i}" value="${j}" ${S.quiz[p+i]===j?'checked':''} required>${a}</label>`).join('')}${hint?(S.quiz['h'+i]?`<p class="ai"><b>Sample tutor hint:</b> ${x[3]}</p>`:`<button type="button" data-act="hint" data-i="${i}">Get a tutor hint</button>`):''}</fieldset>`).join('');
-const bar=(l,n,g)=>`<p style="margin:0">${l}: ${n} of 4</p><div class="bar ${g||''}" style="width:${Math.max(n*25,1)}%"></div>`;
-function check(){const q=S.quiz,n=score(Q,'a'),s=score(SQ,'s'),d=s-n;
- if(q.done)return `<div class="two"><section><h2>${n===q.p?'You judged your understanding accurately':n<q.p?'You felt surer than your score supports':'You know more than you expected'}</h2>${q.sup?bar('With the tutor',s):''}${bar('Without AI',n)}${bar('Your prediction',q.p,'g')}${q.sup?`<p><b>${d>0?`You scored ${d} higher with the tutor than without it.`:d<0?`You scored ${-d} higher without the tutor.`:'You scored the same with and without the tutor.'}</b> ${d>0?'The study calls this the illusion-of-learning gap: supported work looks stronger than independent understanding.':'There is no illusion-of-learning gap here.'}</p>`:''}<p class="small">Four short questions can only illustrate the idea. The study would use full-length course assessments.</p><button data-act="retake">Try again</button></section>
- <section>${Q.map((x,i)=>`<div class="pat"><h3>${x[0]}</h3><p>${q['a'+i]===x[2]?'<span class="ok">Correct.</span>':`You chose “${x[1][q['a'+i]].replace(/[.?]$/,'')}.” The answer is “${x[1][x[2]].replace(/[.?]$/,'')}.”`} ${x[3]}</p></div>`).join('')}</section></div>`;
- if(!q.sup)return `<form id="sup"><h2>Part 1: Solve four problems with the tutor</h2><p>Use as many hints as you like. Part 2 covers the same four ideas without AI.</p>${qs(SQ,'s',1)}<button class="go">Continue without AI</button></form>`;
- return `<form id="quiz"><h2>Part 2: Show what you know without AI</h2><p>The tutor is off. Predict your score, then answer from memory.</p><fieldset><legend>How many of the 4 questions will you get right?</legend><div class="row" style="clear:both">${[0,1,2,3,4].map(i=>`<label><input type="radio" name="p" value="${i}" ${q.p===i?'checked':''} required>${i}</label>`).join('')}</div></fieldset>
- ${qs(Q,'a')}<button class="go">See my result</button></form>`}
-
-function module(){const done=id=>id==='check'?S.quiz.done:id==='connect'?S.links.length&&S.e.case?.v?.length:S.e[id]?.v?.length;
- const all=[...ST.map(s=>[s.id,s.n]),...EX],s=ST.find(x=>x.id===S.step);
- return `<div class="steps" role="group" aria-label="Module steps">${all.map(([id,n])=>`<button data-step="${id}" class="${done(id)?'done':''}" ${S.step===id?'aria-current="step"':''}>${n}</button>`).join('')}</div>${s?stage(s):S.step==='connect'?connect():check()}`}
-function record(){const f=S.log.filter(l=>l.k==='Feedback').length,v=Object.values(S.e).reduce((a,e)=>a+e.v.length,0);
- return S.log.length||v?`<section style="margin-top:28px"><h2>How this textbook was made</h2><p>${v} saved version${v===1?'':'s'}, ${f} feedback request${f===1?'':'s'} and ${S.log.length-f} tutor exchange${S.log.length-f===1?'':'s'}. The study would analyze this record, with consent, alongside the finished work.</p>${S.log.map(l=>`<details><summary>${esc(l.k)}: ${esc(l.q.length>70?l.q.slice(0,70)+'…':l.q)}</summary><p><b>Student:</b> ${esc(l.q)}</p><p><b>Tutor:</b> ${esc(l.a)}</p></details>`).join('')}</section>`:''}
-function mine(){const L=[...ST.map(s=>[s.id,s.n]),['case','My mini-case']].filter(([id])=>S.e[id]?.v?.length);
- if(!L.length&&!S.links.length)return `<h2>Your textbook starts with your first page</h2><p>Explain a stage in your own words, then choose “Add to my textbook.” Your saved pages and earlier versions will collect here.</p><button class="go" data-act="start">Write the first page</button>${record()}`;
- return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">My textbook</h2><button data-act="copy">Copy as text</button></div><p role="status" class="small">${esc(note)}</p><div class="two"><section>${L.map(([id,n])=>{const v=S.e[id].v;return `<div class="entry read"><h3 style="margin-top:0">${n}</h3><p>${esc(v.at(-1))}</p>${v.length>1?`<details><summary>Earlier versions (${v.length-1})</summary>${v.slice(0,-1).map((t,i)=>`<p><b>Version ${i+1}.</b> ${esc(t)}</p>`).join('')}</details>`:''}</div>`}).join('')||'<p>No written pages yet.</p>'}</section><section>${S.links.length?map(LK())+linkList(LK()):'<p>Your concept map will appear here.</p>'}</section></div>${record()}`}
-
-function scores(){const K=CHK.filter(c=>S.fs[c[0]]),ex=K.filter(c=>+S.fs[c[0]]===c[1]).length;
- return `<section style="margin-top:28px"><h2>Check the AI’s scores</h2><p>AI scores written work from 1 to 4 for accuracy, reasoning and application, not writing style. Blinded raters score a random 25% without seeing the AI’s score first. Here that is 3 of the 12 sample entries, with sample AI scores.</p>${CHK.map(([i,a])=>`<div class="ent"><div><p style="font-family:'Source Serif 4',Georgia,serif">${ENT[i][2]}</p><span class="small">${nm(ENT[i][0])}${S.fs[i]?`. AI score: ${a}`:''}</span></div><select id="f-${i}" data-fs="${i}" aria-label="Your score for this entry"><option value="">Not scored</option>${['1: Not yet','2: Partial','3: Sound','4: Strong'].map((n,j)=>`<option value="${j+1}" ${+S.fs[i]===j+1?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}<p role="status"><b>${K.length?`You and the AI gave the same score on ${ex} of ${K.length}.`:'Score an entry to reveal the AI’s score.'}</b> If agreement falls below the level set before launch, people score everything.</p></section>`}
-const lab=i=>S.lab[i]||ENT[i][1];
-function faculty(){const cnt=k=>ENT.filter((_,i)=>lab(i)===k).length,ks=['data','cause','tool'].sort((a,b)=>cnt(b)-cnt(a)),top=cnt(ks[0]);
- const cod=ENT.map((_,i)=>i).filter(i=>S.code[i]),ag=cod.filter(i=>S.code[i]===lab(i)).length;
- const opt=v=>`<option value="">Not coded</option>${Object.keys(PT).map(k=>`<option value="${k}" ${v===k?'selected':''}>${PT[k][0]}</option>`).join('')}`;
- return `<h2>${top} of ${ENT.length} sample entries share one pattern: “${PT[ks[0]][0].toLowerCase()}”</h2><p>AI groups student entries. Faculty check the grouping, then decide what changes in the next edition. The text stays fixed while the experiment runs. These ${ENT.length} entries and their AI grouping are samples.</p>
- <div class="two"><section><h3>Patterns and proposed refinements</h3>${ks.map(k=>`<div class="pat"><h3>${PT[k][0]}: ${cnt(k)}</h3><div class="bar" style="width:${cnt(k)/ENT.length*100}%"></div><p>${PT[k][2]}</p><p class="small">Section: ${nm(PT[k][1])}</p><div class="row">${S.rev[k]?`<span class="ok">${S.rev[k]==='yes'?'Approved for the next edition':'Declined'}</span><button data-act="rev" data-k="${k}" data-v="">Undo</button>`:`<button class="go" data-act="rev" data-k="${k}" data-v="yes">Approve</button><button data-act="rev" data-k="${k}" data-v="no">Decline</button>`}</div></div>`).join('')}</section>
- <section><h3>Check the AI’s grouping</h3><p>${cod.length?`You agree with the AI on ${ag} of ${cod.length} coded entries (${Math.round(ag/cod.length*100)}%).`:'Code a few entries yourself to see how often you agree with the AI.'}</p>
- ${ENT.map((e,i)=>`<div class="ent"><div><p class="read" style="font-family:'Source Serif 4',Georgia,serif">${e[2]}</p><span class="small">${nm(e[0])}${S.code[i]?`. AI: ${PT[lab(i)][0].toLowerCase()}`:''}</span></div><select id="c-${i}" data-code="${i}" aria-label="Your code for entry ${i+1}">${opt(S.code[i])}</select></div>`).join('')}</section></div>${scores()}`}
-const view=()=>({'#my-textbook':mine,'#faculty':faculty})[location.hash]||module;
-function draw(){const a=document.activeElement,id=a?.id,p=a?.selectionStart,tq=$('#tq')?.value;
- app.innerHTML=view()();
- document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));$('#major').value=S.major;
- const h=['#my-textbook','#faculty'].includes(location.hash)?location.hash:'#module';
- document.querySelectorAll('nav a').forEach(x=>x.getAttribute('href')===h?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
- if(tq&&$('#tq')&&id==='tx')$('#tq').value=tq;
- const n=id&&document.getElementById(id);if(n&&app.contains(n)){n.focus({preventScroll:true});if(p!=null&&n.setSelectionRange&&n.tagName==='TEXTAREA')n.setSelectionRange(p,p)}}
-
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset,id=S.step==='connect'?'case':S.step;
- if(d.g){S.g=d.g;keep();return draw()}
- if(d.step){S.step=d.step;note='';keep();return draw()}
- if(b.id==='reset'){if(b.dataset.sure){S=blank();chat={};note='';delete b.dataset.sure;b.textContent='Clear my work';keep();draw()}else{b.dataset.sure=1;b.textContent='Clear everything? Select again to confirm';setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear my work'},5000)}return}
- switch(d.act){
- case'fb':feedback(id);break;
- case'ask':askTutor(S.step);break;
- case'samp':entry(id).t=sampOf(id);keep();draw();break;
- case'add':{const e=entry(id);if(e.v.at(-1)!==e.t.trim()){e.v.push(e.t.trim());keep()}draw();break}
- case'link':{const k=[$('#la').value,$('#lr').value,$('#lb').value];note='';if(k[0]===k[2])note='Choose two different stages.';else if(S.links.some(l=>{const x=l.split('|');return x[0]===k[0]&&x[2]===k[2]}))note='Those two stages are already linked in that direction.';else{S.links.push(k.join('|'));keep()}draw();break}
- case'unlink':S.links.splice(+d.i,1);keep();draw();break;
- case'hint':S.quiz['h'+d.i]=1;log('Tutor hint',SQ[d.i][0],SQ[d.i][3]);keep();draw();break;
- case'retake':S.quiz={};keep();draw();break;
- case'rev':if(d.v)S.rev[d.k]=d.v;else delete S.rev[d.k];keep();draw();break;
- case'start':S.step='frame';S.g='C';location.hash='#module';draw();break;
- case'copy':{const t=[...ST.map(s=>[s.id,s.n]),['case','My mini-case']].filter(([i])=>S.e[i]?.v?.length).map(([i,n])=>n+'\n'+S.e[i].v.at(-1)).concat(S.links.length?['Concept map\n'+LK().map(l=>nm(l[0])+' '+REL[l[1]]+' '+nm(l[2]).toLowerCase()).join('\n')]:[]).join('\n\n');
-  navigator.clipboard.writeText(t).then(()=>{note='Copied.'},()=>{note='Copying was blocked. Select the text and copy it instead.'}).then(draw)}}});
-document.addEventListener('input',ev=>{const t=ev.target;
- if(t.id==='tx'){const e=entry(t.dataset.id);e.t=t.value;const w=words(e.t);$('#wc').textContent=wc(w);$('[data-act=fb]').disabled=w<MIN;$('[data-act=add]').disabled=w<MIN;keep()}
- if(t.dataset.s){S.sim[t.dataset.s]=+t.value;$('#o-'+t.dataset.s).textContent=(t.dataset.s==='u'?'':'$')+t.value;$('#simout').innerHTML=simOut();keep()}
- if(t.type==='radio'){S.quiz[t.name]=+t.value;keep()}});
-document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='major'){S.major=t.value;keep();draw()}
- if(t.dataset.fs){if(t.value)S.fs[t.dataset.fs]=t.value;else delete S.fs[t.dataset.fs];keep();draw()}
- if(t.dataset.code){if(t.value)S.code[t.dataset.code]=t.value;else delete S.code[t.dataset.code];keep();draw()}});
-document.addEventListener('submit',ev=>{ev.preventDefault();S.quiz[ev.target.id==='sup'?'sup':'done']=true;keep();draw();scrollTo(0,0)});
-addEventListener('hashchange',()=>{note='';draw()});
-$('#major').innerHTML=Object.entries(MJ).map(([k,m])=>`<option value="${k}">${m.n}</option>`).join('');
-
-try{S={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-if(![...ST.map(s=>s.id),'connect','check'].includes(S.step))S.step='frame';
-draw();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NAMES=['Read','Write','Revise','Test','Chapter','Study','Faculty'];
+const SAMP='A question is something I am curious about, but a decision means I have to pick. When I chose between two apartments, asking about average rent did not help much. Knowing I had to sign by Friday and cared most about commute time told me what to look up.';
+const MORE=' My roommate had a say too. They cared most about rent, so we had to agree on what a good choice meant before we compared anything.';
+const QS=[[['How busy are we in the evening?','Should we open a second register before fall, or keep one?','What do students think of us?','Is revenue growing?'],1],
+[['What were our sales last month?','Should we renew the supplier contract before June 1 or switch?','Why do customers like our app?','How many stores do we have?'],1]];
+const MJ=[['Should the shop send students a weekly offer?','The shop manager must choose by Friday: send a weekly student offer this semester, or keep the current pricing. Success means higher weekly profit.'],
+['Should the shop add a second pastry delivery each day?','The shop manager must choose before the supplier contract renews: one delivery a day, or two. Success means more profit without more waste.'],
+['Should the shop stay open two hours later?','The shop owner must choose before the spring schedule is posted: close at 7 p.m. or at 9 p.m. Success means the added hours pay for themselves.']];
+function major(){const m=MJ[$('#mj').value];$('#mq b').textContent=m[0];$('#mx').textContent=m[1]}
+let cur=0,far=0,ans=[0,0];
+const wc=s=>(s.match(/\S+/g)||[]).length;
+const secs=$$('main section');
+$('#steps').innerHTML=NAMES.map((n,i)=>`<li><button data-to="${i}">${n}</button></li>`).join('');
+QS.forEach((q,i)=>$('#q'+i).innerHTML=q[0].map((a,j)=>`<label><input type="radio" name="a${i}" value="${j}" required>${a}</label>`).join(''));
+function show(i,focus){
+  if(i===2&&far<2)$('#r').value=$('#w').value;
+  if(i===2)rec();
+  if(i===4)chapter();
+  if(i===5)study();
+  cur=i;far=Math.max(far,i);
+  secs.forEach((s,j)=>s.hidden=j!==i);
+  $$('#steps button').forEach((b,j)=>{b.disabled=j>far;b.className=j<=far?'done':'';j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  if(focus){scrollTo(0,0);secs[i].querySelector('h2').focus({preventScroll:true})}
 }
+function view(n){[0,1].forEach(i=>$('#cv'+i).hidden=i!==n);$$('.tog button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
+function chapter(){
+  const m=MJ[$('#mj').value];
+  $('#c1').textContent=m[0];$('#c2').textContent=m[1];$('#c3').textContent=$('#c4').textContent=$('#r').value.trim()||'Nothing written yet.';view(0);
+  $('#cm').textContent=$('#mj').selectedOptions[0].text;
+}
+function study(){
+  const a=$('#w').value,b=$('#r').value,g=ans[0]-ans[1];
+  $('#y1').textContent=`Your example: ${a===b?'1 version':`2 versions (${wc(a)} words, then ${wc(b)})`}, 1 feedback request and ${$('#tx').hidden?'no tutor questions':'1 tutor question'}.`;
+  $('#y2').textContent=`Your example: ${ans[0]} of 1 with the tutor, ${ans[1]} of 1 without AI. Gap = ${g}. The study would average this over many problems.`;
+  $('#y3').textContent='No example here: this result needs real students in both groups.';
+}
+function rec(){const a=$('#w').value,b=$('#r').value;$('#v1').textContent=a;$('#v2').textContent=b;$('#d2').hidden=a===b}
+$('#r').addEventListener('input',rec);
+$('#mj').addEventListener('change',major);
+function reset(){$('#mj').value='2';major();$('#tx').hidden=true;$('#ask').disabled=false;far=0;$('#w').value=$('#r').value=SAMP;$('#q').reset();$('#h').textContent='';$('#res').innerHTML='';$('#n4').hidden=true;$('#v').textContent='';$('#samp').disabled=false}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.to)show(+b.dataset.to,true);
+  if(b.dataset.j){const h=$('#'+b.dataset.j);h.scrollIntoView();h.focus({preventScroll:true})}
+  if(b.dataset.c)view(+b.dataset.c);
+  if(b.dataset.v)$('#v').textContent=b.dataset.v;
+  if(b.id==='samp'){$('#r').value+=MORE;b.disabled=true;rec();$('#d2').open=true}
+  if(b.id==='ask'){$('#tx').hidden=false;b.disabled=true}
+  if(b.id==='hint')$('#h').textContent='Sample hint: Look for the version that names two options and a time limit.';
+  if(b.id==='again'){reset();show(0,true)}
+});
+$('#q').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target),r=QS.map((q,i)=>+f.get('a'+i)===q[1]);ans=r.map(Number);
+  $('#res').innerHTML=`<h3>Your result</h3><p>With the tutor: <b>${r[0]?'correct':'not yet'}</b>. Without AI: <b>${r[1]?'correct':'not yet'}</b>.</p>`+(r.every(Boolean)?'':'<p>Look for the choice that names two options and a deadline.</p>')+'<p>The study compares many pairs like this one. If students do well only with AI, they may understand less than their work suggests. We call this the illusion-of-learning gap.</p>';
+  $('#n4').hidden=false;
+});
+reset();show(0);
 </script>
 </body>
 </html>
